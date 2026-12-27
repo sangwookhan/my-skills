@@ -4,7 +4,7 @@
 
 | 위치 | 내용 |
 |---|---|
-| `skills/story` | Story를 `next`, `start`, `build`, `finish`로 진행한다 |
+| `skills/storyline` | backlog에서 다음 Story를 추천하고 `next`, `start`, `build`, `finish`로 완료까지 관리한다 |
 | `skills/plan-decisions` | 먼저 물을 결정과 나중에 보여줄 결정을 나눈다 |
 | `starter/` | 새 프로젝트에 복사할 문서와 양식. `starter/START.md`부터 읽는다 |
 | `install.sh` | 위의 것을 프로젝트에 복사한다. 있는 파일은 덮어쓰지 않는다 |
@@ -13,9 +13,9 @@
 ./install.sh <프로젝트 폴더>
 ```
 
-부르는 방법: Claude Code는 `/story next`, Codex는 `$story next`.
+부르는 방법: Claude Code는 `/storyline next`, Codex는 `$storyline next`.
 
-프로젝트 이름으로 부르고 싶으면 그 프로젝트에 짧은 skill을 하나 만들어 `story`를 읽게 한다. 규칙은 복사하지 않는다.
+모든 프로젝트에서 같은 이름으로 부른다. 어느 프로젝트인지는 `PROJECT.md`에서 읽어 답변 첫 줄에 보여준다.
 
 ## skill을 만드는 규칙
 

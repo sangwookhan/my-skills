@@ -1,10 +1,12 @@
 ---
-name: story
-description: Story를 next(고르기), start(결정), build(구현), finish(시연과 병합) 단계로 진행한다. 사용자가 직접 부를 때만 쓴다.
+name: storyline
+description: backlog에서 다음 Story를 추천하고 완료까지 관리한다. 단계는 next(고르기), start(결정), build(구현), finish(시연과 병합). 사용자가 직접 부를 때만 쓴다.
 disable-model-invocation: true
 ---
 
-# Story 단계 실행
+# Storyline
+
+backlog에서 다음 Story를 추천하고, 고른 Story를 결정, 구현, 시연, 병합까지 이어 간다. 단계마다 멈추고 다음 단계는 사용자가 부른다.
 
 사용자가 이 skill을 부르며 함께 적은 말에서 단계와 티켓을 읽는다. 첫 단어로 단계를 고르고 **그 단계만** 한다. 다음 단계로 스스로 넘어가지 않는다.
 
@@ -19,7 +21,7 @@ disable-model-invocation: true
 
 **첫 줄에 `<프로젝트 이름> · <단계>`를 보여준다.** 이름은 `PROJECT.md`에서 읽는다. 예: `<프로젝트 이름> · next (다음 Story 고르기)`
 
-이 문서는 AI 도구에 상관없이 쓴다. 부르는 기호만 다르다: Claude Code는 `/story`, Codex는 `$story`. 아래의 `story …` 명령을 사용자에게 알릴 때는 지금 쓰는 도구의 기호를 붙인다. 프로젝트 전용 이름의 skill을 거쳐 불렸으면 `story` 대신 그 이름을 쓴다.
+이 문서는 AI 도구에 상관없이 쓴다. 부르는 기호만 다르다: Claude Code는 `/storyline`, Codex는 `$storyline`. 아래의 `storyline …` 명령을 사용자에게 알릴 때는 지금 쓰는 도구의 기호를 붙인다.
 
 ## 모든 단계에서
 
@@ -43,7 +45,7 @@ disable-model-invocation: true
 4. 하나를 권하고 다음 2~3개의 순서를 제안한다. 여러 Story가 함께 기다리는 결정이 있으면 별도 Story로 나누자고 한다.
 5. 사용자가 정하면 멈춘다. 순서를 티켓에 적을지는 사용자에게 확인한다.
 
-다음 명령: `story start <티켓>`
+다음 명령: `storyline start <티켓>`
 
 ## start: 결정과 승인
 
@@ -55,7 +57,7 @@ disable-model-invocation: true
 4. 작성에 참여하지 않은 읽기 전용 하위 에이전트에게 명세를 검토시키고, 막는 문제를 고친다.
 5. 다음을 **한 번에** 승인받는다: 정확한 명세 버전, Slice 순서와 쌓을 개수, 필수 검사, 바꿀 범위와 보호 영역, 구현과 로컬 커밋.
 
-다음 명령: `story build <티켓>`
+다음 명령: `storyline build <티켓>`
 
 ## build: 구현과 검증
 
@@ -74,7 +76,7 @@ disable-model-invocation: true
 
 필수 검사 중 하나는 실제 앱의 연결 경로를 지나야 한다. 저장 기능은 앱을 실제로 종료하고 다시 실행해 확인한다. 하위 에이전트를 쓸 수 없으면 이 챗에서 Slice 하나만 하고, 다음 Slice는 새 챗에서 이어간다.
 
-다음 명령: `story finish <티켓>`. 남은 Slice가 있으면 끝난 뒤 다시 `story build <티켓>`
+다음 명령: `storyline finish <티켓>`. 남은 Slice가 있으면 끝난 뒤 다시 `storyline build <티켓>`
 
 ## finish: 시연과 병합
 
@@ -85,7 +87,7 @@ disable-model-invocation: true
 5. 최종 검사를 마친 뒤 push, PR, 병합을 함께 승인받는다. 승인 없이 하지 않는다. 보호 규칙이나 관리자 권한이 걸리면 그 사실도 같은 질문에서 밝힌다.
 6. 뒤집힌 B의 수, 묻지 않아도 됐던 A, 다시 만든 Slice의 수, 막힌 규칙을 관찰 칸에 적는다. 규칙은 고치지 않는다.
 
-다음 Story가 정해져 있으면 `story start <티켓>`, 아니면 `story next`
+다음 Story가 정해져 있으면 `storyline start <티켓>`, 아니면 `storyline next`
 
 ## `00-story.md` 양식
 

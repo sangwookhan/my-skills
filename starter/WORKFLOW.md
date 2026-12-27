@@ -84,10 +84,10 @@
 
 | 챗 | 명령 | 다음 챗에 넘기는 것 |
 |---|---|---|
-| 기획. 정해 둔 Story가 없을 때만 | `/story next` | 다음 Story와 순서 |
-| 시작 | `/story start <작업>` | 승인된 명세, 작업 명세 |
-| 중간 | `/story build <작업>` | 후보 커밋, 검사 기록, B 목록 |
-| 끝 | `/story finish <작업>` | 결과와 관찰 기록 |
+| 기획. 정해 둔 Story가 없을 때만 | `/storyline next` | 다음 Story와 순서 |
+| 시작 | `/storyline start <작업>` | 승인된 명세, 작업 명세 |
+| 중간 | `/storyline build <작업>` | 후보 커밋, 검사 기록, B 목록 |
+| 끝 | `/storyline finish <작업>` | 결과와 관찰 기록 |
 
 | 단계 | 권장 모델 | 이유 |
 |---|---|---|
