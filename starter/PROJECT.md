@@ -9,7 +9,7 @@
 | 워크플로우 문서 | `WORKFLOW.md` |
 | AI 규칙 | `AGENTS.md` |
 | 외부 도구 안내 | `TOOLS.md`. gstack, pstack, Ralph를 쓸 때 읽는다 |
-| 작업 기록 | `plans/<작업>/` |
+| 작업 기록 | `plans/<작업>/`. 다음에 할 일은 `plans/next.md` |
 | 실행 기록 | `evidence/<작업>/` |
 | 제품 코드 | 이 저장소 |
 

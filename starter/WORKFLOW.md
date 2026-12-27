@@ -84,7 +84,7 @@
 
 | 챗 | 명령 | 다음 챗에 넘기는 것 |
 |---|---|---|
-| 기획. 정해 둔 Story가 없을 때만 | `/storyline next` | 다음 Story와 순서 |
+| 기획. 정해 둔 Story가 없을 때만 | `/storyline next` | `plans/next.md`: 순서, 고른 이유 |
 | 시작 | `/storyline start <작업>` | 승인된 명세, 작업 명세 |
 | 중간 | `/storyline build <작업>` | 후보 커밋, 검사 기록, B 목록 |
 | 끝 | `/storyline finish <작업>` | 결과와 관찰 기록 |
@@ -109,6 +109,7 @@ Claude에서는 최상위가 Opus, 중간이 Sonnet, 가벼운 모델이 Haiku�
 
 | 기록 | 위치 |
 |---|---|
+| 다음 Story의 순서와 고른 이유 | `plans/next.md` |
 | 범위, 결정, 진행, 다음 할 일 | `plans/<작업>/<slice>.md` |
 | 명령, 종료 코드, 결과, 커밋 | `evidence/<작업>/<slice>/<실행ID>.md` |
 | 큰 로그와 영상 | `PROJECT.md`에서 정한 곳. 기록에는 위치만 적는다 |
