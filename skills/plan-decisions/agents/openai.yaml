@@ -1,0 +1,6 @@
+interface:
+  display_name: "Plan decisions"
+  short_description: "먼저 물을 결정과 나중에 보여줄 결정을 나눔"
+  default_prompt: "Use $plan-decisions to plan the decisions for this Story."
+policy:
+  allow_implicit_invocation: false
