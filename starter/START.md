@@ -12,7 +12,7 @@ AI와 함께 작은 기능을 하나씩 만들고 확인하는 작업 방식이�
 | `PROJECT.md` | 항상. 이 프로젝트의 명령, 금지 사항, 권한. **시작 전에 채운다** |
 | `TOOLS.md` | 도구를 설치하거나 쓸 때 |
 | `.agents/skills/plan-decisions/` | Story를 시작할 때. 무엇을 먼저 물을지 나누는 skill |
-| `.agents/skills/story/` | 단계를 시작할 때. 기획, 시작, 중간, 끝을 실행하는 skill |
+| `.agents/skills/story/` | 단계를 시작할 때. next, start, build, finish를 실행하는 skill |
 | `templates/task.md` | 새 Slice를 시작할 때 `plans/<작업>/`에 복사 |
 | `templates/morning-review.md` | 무인 실행 결과를 검토할 때 |
 | `AGENTS.md`, `CLAUDE.md` | AI가 자동으로 읽는 짧은 안내 |
@@ -37,7 +37,7 @@ AI와 함께 작은 기능을 하나씩 만들고 확인하는 작업 방식이�
 
 skill은 Claude Code와 Codex가 함께 쓴다. 원본은 `.agents/skills/`에 있고 `.claude/skills/`는 그곳을 가리키는 링크다. Claude Code에서는 `/story`, Codex에서는 `$story`로 부른다. 아래는 Claude Code 기준이다.
 
-2단계에서 새 챗을 열고 `/story 시작 <작업 이름>`을 입력한 뒤 만들고 싶은 것을 한두 문장으로 적는다. 이후 `/story 중간`, `/story 끝`도 각각 새 챗에서 입력한다.
+2단계에서 새 챗을 열고 `/story start <작업 이름>`을 입력한 뒤 만들고 싶은 것을 한두 문장으로 적는다. 이후 `/story build`, `/story finish`도 각각 새 챗에서 입력한다.
 
 skill을 쓸 수 없는 도구에서는 아래를 붙여넣는다.
 

@@ -75,7 +75,7 @@ Cursor용으로 만들어졌고 Claude Code용 변환본을 함께 제공한다.
 | 작업이 여러 개임 | *Multi-phase plan* | 순서와 단계별 검사가 정해짐 |
 | 중단하거나 이어받음 | *Pause safely*, *Session pickup* | 파일, 커밋, 기록이 서로 맞음 |
 
-**제외:** *Autonomous run*, *Autopilot*, *Shipping*, *Opening a PR*, *Babysit*, *Worktree cleanup*, `arena`, `swarm`, 기본 다중 모델 검토. *Feature*와 *Bug fix*에도 자동 위임이나 PR 단계가 들어 있으므로 구현과 검증 부분만 쓴다. 예외로 `/story 중간`은 Slice마다 구현 하위 에이전트 하나를 차례로 쓴다.
+**제외:** *Autonomous run*, *Autopilot*, *Shipping*, *Opening a PR*, *Babysit*, *Worktree cleanup*, `arena`, `swarm`, 기본 다중 모델 검토. *Feature*와 *Bug fix*에도 자동 위임이나 PR 단계가 들어 있으므로 구현과 검증 부분만 쓴다. 예외로 `/story build`은 Slice마다 구현 하위 에이전트 하나를 차례로 쓴다.
 
 ```text
 /pstack:poteto-mode

@@ -1,6 +1,6 @@
 interface:
   display_name: "Story"
-  short_description: "Story를 기획, 시작, 중간, 끝으로 진행"
+  short_description: "Story를 next, start, build, finish로 진행"
   default_prompt: "Use $story to show the current Story status."
 policy:
   allow_implicit_invocation: false
