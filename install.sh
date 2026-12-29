@@ -17,6 +17,7 @@ put() { # 원본 대상
   put "$src/starter/$f" "$f"
 done
 for d in "$src"/skills/*/; do
+  [ -L "${d%/}" ] && continue # 옛 이름의 임시 링크는 건너뛴다
   s=$(basename "$d")
   put "$src/skills/$s" ".agents/skills/$s"
   if [ -e "$dst/.claude/skills/$s" ] || [ -L "$dst/.claude/skills/$s" ]; then
