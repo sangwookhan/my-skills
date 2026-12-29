@@ -11,8 +11,8 @@ AI와 함께 작은 기능을 하나씩 만들고 확인하는 작업 방식이�
 | `WORKFLOW.md` | 항상. 작업 순서와 멈추는 조건 |
 | `PROJECT.md` | 항상. 이 프로젝트의 명령, 금지 사항, 권한. **시작 전에 채운다** |
 | `TOOLS.md` | 도구를 설치하거나 쓸 때 |
-| `.agents/skills/plan-decisions/` | Story를 시작할 때. 무엇을 먼저 물을지 나누는 skill |
-| `.agents/skills/storyline/` | 항상. 다음 Story 추천부터 병합까지 이어 가는 skill |
+| `.agents/skills/sw-plan-decisions/` | Story를 시작할 때. 무엇을 먼저 물을지 나누는 skill |
+| `.agents/skills/sw-storyline/` | 항상. 다음 Story 추천부터 병합까지 이어 가는 skill |
 | `templates/task.md` | 새 Slice를 시작할 때 `plans/<작업>/`에 복사 |
 | `templates/morning-review.md` | 무인 실행 결과를 검토할 때 |
 | `AGENTS.md`, `CLAUDE.md` | AI가 자동으로 읽는 짧은 안내 |
@@ -35,14 +35,14 @@ AI와 함께 작은 기능을 하나씩 만들고 확인하는 작업 방식이�
 
 ## 첫 프롬프트
 
-skill은 Claude Code와 Codex가 함께 쓴다. 원본은 `.agents/skills/`에 있고 `.claude/skills/`는 그곳을 가리키는 링크다. Claude Code에서는 `/storyline`, Codex에서는 `$storyline`로 부른다. 아래는 Claude Code 기준이다.
+skill은 Claude Code와 Codex가 함께 쓴다. 원본은 `.agents/skills/`에 있고 `.claude/skills/`는 그곳을 가리키는 링크다. Claude Code에서는 `/sw-storyline`, Codex에서는 `$sw-storyline`로 부른다. 아래는 Claude Code 기준이다.
 
-2단계에서 새 챗을 열고 `/storyline`과 만들고 싶은 것 한두 문장을 입력한다. 이후에는 그 챗에서 묻는 것에만 답하면 된다. 단계는 AI가 이어 간다.
+2단계에서 새 챗을 열고 `/sw-storyline`과 만들고 싶은 것 한두 문장을 입력한다. 이후에는 그 챗에서 묻는 것에만 답하면 된다. 단계는 AI가 이어 간다.
 
 skill을 쓸 수 없는 도구에서는 아래를 붙여넣는다.
 
 ```text
-AGENTS.md, WORKFLOW.md, PROJECT.md와 plan-decisions skill을 읽어라. gstack을 쓰기 전에 TOOLS.md도 읽어라.
+AGENTS.md, WORKFLOW.md, PROJECT.md와 sw-plan-decisions skill을 읽어라. gstack을 쓰기 전에 TOOLS.md도 읽어라.
 
 만들고 싶은 것: <누가 언제 불편한지 한두 문장>
 

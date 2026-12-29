@@ -4,8 +4,8 @@
 
 | 위치 | 내용 |
 |---|---|
-| `skills/storyline` | backlog에서 다음 Story를 추천하고 병합까지 한 챗에서 이어 간다 |
-| `skills/plan-decisions` | 먼저 물을 결정과 나중에 보여줄 결정을 나눈다 |
+| `skills/sw-storyline` | backlog에서 다음 Story를 추천하고 병합까지 한 챗에서 이어 간다 |
+| `skills/sw-plan-decisions` | 먼저 물을 결정과 나중에 보여줄 결정을 나눈다 |
 | `skills/sw-doc-review` | 문서와 문구안을 사람에게 보이기 전에 두 번 읽고 검토한다 |
 | `starter/` | 새 프로젝트에 복사할 문서와 양식. `starter/START.md`부터 읽는다 |
 | `install.sh` | 위의 것을 프로젝트에 복사한다. 있는 파일은 덮어쓰지 않는다 |
@@ -14,7 +14,7 @@
 ./install.sh <프로젝트 폴더>
 ```
 
-부르는 방법: Claude Code는 `/storyline`, Codex는 `$storyline`.
+부르는 방법: Claude Code는 `/sw-storyline`, Codex는 `$sw-storyline`.
 
 모든 프로젝트에서 같은 이름으로 부른다. 어느 프로젝트인지는 `PROJECT.md`에서 읽어 답변 첫 줄에 보여준다.
 
