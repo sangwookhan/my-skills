@@ -6,7 +6,8 @@
 
 ```mermaid
 flowchart TD
-    R["요구사항 문서"] --> P["Story로 나누기"]
+    I["아이디어만 있을 때: 가정 검증, 시제품"] -.-> R["요구사항 문서"]
+    R --> P["Story로 나누기"]
     P --> U1{{"사용자: 결정, 목록 승인"}}
     U1 --> T["티켓"]
     T --> N["next: 다음 Story 추천"]
@@ -61,6 +62,53 @@ PROJECT.md 말고는 고치지 마라. 티켓 생성, 커밋, push도 하지 마
 - 승인 없이 구현, push, 병합을 하지 않는다.
 
 `PROJECT.md`에서 보호 영역과 권한은 직접 읽고 확인한다. 맞으면 설치한 파일을 커밋한다.
+
+## 아이디어만 있을 때
+
+요구사항이 있으면 3번으로 간다. 새 사업이나 서비스처럼 만들 가치가 있는지부터 봐야 할 때만 쓴다. [pm-skills](https://github.com/phuryn/pm-skills)를 설치한다. 문서만 읽고 골랐으며 **실행해 보지 않았다.**
+
+```sh
+# Claude Code
+claude plugin marketplace add phuryn/pm-skills
+claude plugin install pm-product-discovery@pm-skills
+
+# Codex
+codex plugin marketplace add phuryn/pm-skills
+codex plugin add pm-product-discovery@pm-skills
+```
+
+새 챗을 열고 붙여넣는다. 두 도구에서 똑같이 쓴다.
+
+```text
+pm-product-discovery skill로 다음 아이디어를 검토하라: <아이디어>
+
+1. 아이디어 후보를 넓혀라.
+2. 후보마다 맞아야만 성립하는 가정을 찾아라.
+3. 틀리면 치명적이고 아직 모르는 가정부터 순서를 매겨라.
+4. 위험한 가정마다 가장 싸고 빠른 확인 방법과 성공 기준을 정하라.
+
+단계마다 멈추고, 질문은 권장안과 함께 한 번에 모아서 물어라.
+사실, 추측, 모르는 것을 구분하라. 듣기 좋은 말은 하지 마라.
+결과는 plans/discovery.md에 적어라. 코드는 만들지 마라.
+```
+
+확인할 가정이 정해지면 시제품을 만든다.
+
+```text
+plans/discovery.md의 1순위 가정만 확인할 시제품을 prototype/에 HTML로 만들어라.
+가짜 데이터를 쓰고, 로그인과 서버는 만들지 마라.
+사용자에게 보여줄 때 관찰할 것과 물어볼 것 5개도 plans/discovery.md에 적어라.
+```
+
+**시제품은 실제 사용자에게 보여준다.** AI와 논의한 것만으로는 수요가 있다는 증거가 되지 않는다. 결과를 보고 계속할지, 바꿀지, 그만둘지 정한다. 계속하면 `plans/discovery.md`를 요구사항 문서로 삼아 3번으로 간다. 시제품 코드는 제품에 옮기지 않는다.
+
+| 더 필요할 때 | 도구 | Codex |
+|---|---|---|
+| 시장 조사, 사업 모델과 가격 | pm-skills의 `pm-market-research`, `pm-product-strategy` | 됨 |
+| 방향을 냉정하게 반박받기 | gstack의 `office-hours`. 설치 전에 `TOOLS.md`를 읽는다 | 됨 |
+| 재무 모델, 투자 유치 | [BMAD](https://github.com/bmad-code-org/BMAD-METHOD)의 Founder | 됨 |
+| 다듬은 화면 시제품 | [Claude Design](https://claude.com/design) | 별도 서비스 |
+| 로그인과 데이터가 있는 시제품 | [Lovable](https://lovable.dev) | 별도 서비스 |
 
 ## 3. 요구사항을 티켓으로 나눈다
 

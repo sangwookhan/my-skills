@@ -19,6 +19,7 @@
 | [gstack](https://github.com/garrytan/gstack) | `814dd5a49c6e515d22c3c9a48a0acb37d05a4ad0` | <설치 후 기록> |
 | [pstack](https://github.com/cursor/plugins/tree/main/pstack) | `6e5454d3122958dd6a90e7299668a37cf2440ec3` | <설치 후 기록> |
 | [Ralph Orchestrator](https://github.com/mikeyobrien/ralph-orchestrator) | `a253cd1bd6fc80d02df51ff1fcfc86fc875967fb` (2.13.0) | <설치 후 기록> |
+| [pm-skills](https://github.com/phuryn/pm-skills) | `9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef` (README와 `/discover`만) | <설치 후 기록> |
 
 설치는 사용자가 승인한 뒤에 한다. 아래 명령은 Claude Code 기준이다.
 
