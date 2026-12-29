@@ -1,53 +1,78 @@
 # 시작하기
 
-AI와 함께 작은 기능을 하나씩 만들고 확인하는 작업 방식이다. gstack은 무엇을 만들지 정할 때, pstack은 만들고 증명할 때, Ralph는 확인된 절차를 사람 없이 반복할 때 쓴다.
+새 컴퓨터나 새 프로젝트에서 이 작업 방식을 시작하는 방법이다. AI를 따로 학습시키지 않는다. AI는 새 챗마다 파일을 읽으므로 **파일이 정확하면 된다.**
 
-**현재 상태:** 절차는 플러그인 없이 작은 기능 하나에 사용해 봤다. gstack, pstack, Ralph를 설치해 함께 실행한 적은 없다. 그것을 확인하는 것이 이 실험의 목적이다.
+## 1. 설치한다
 
-## 파일
+프로젝트는 Git 저장소여야 한다.
 
-| 파일 | 읽는 때 |
+```sh
+git clone https://github.com/sangwookhan/my-skills.git
+cd my-skills
+./install.sh <프로젝트 폴더>
+```
+
+이미 있는 파일은 덮어쓰지 않고 "건너뜀"이라고 알려준다. 그 파일은 직접 합친다. 기존 `AGENTS.md`가 있으면 `starter/AGENTS.md`의 내용을 옮겨 적는다.
+
+| 파일 | 역할 |
 |---|---|
-| `WORKFLOW.md` | 항상. 작업 순서와 멈추는 조건 |
-| `PROJECT.md` | 항상. 이 프로젝트의 명령, 금지 사항, 권한. **시작 전에 채운다** |
-| `TOOLS.md` | 도구를 설치하거나 쓸 때 |
-| `.agents/skills/sw-plan-decisions/` | Story를 시작할 때. 무엇을 먼저 물을지 나누는 skill |
-| `.agents/skills/sw-storyline/` | 항상. 다음 Story 추천부터 병합까지 이어 가는 skill |
-| `templates/task.md` | 새 Slice를 시작할 때 `plans/<작업>/`에 복사 |
-| `templates/morning-review.md` | 무인 실행 결과를 검토할 때 |
-| `AGENTS.md`, `CLAUDE.md` | AI가 자동으로 읽는 짧은 안내 |
+| `AGENTS.md`, `CLAUDE.md` | AI가 자동으로 읽는 안내 |
+| `WORKFLOW.md` | 전체 구조와 원칙 |
+| `PROJECT.md` | 이 프로젝트의 명령, 작업 목록, 보호 영역, 권한. **시작 전에 채운다** |
+| `.agents/skills/` | skill 원본. `.claude/skills/`는 그곳을 가리키는 링크다 |
+| `templates/` | 작업 명세와 검토 양식 |
+| `TOOLS.md` | 외부 도구를 쓸 때만 읽는다 |
 
-## 순서
+## 2. AI가 이해했는지 확인한다
 
-각 단계를 마친 뒤 다음 단계로 간다. 도구를 한꺼번에 켜면 문제의 원인을 찾기 어렵다.
-
-1. **준비.** 버려도 되는 새 Git 저장소를 만들고 `my-skills` 폴더에서 `./install.sh <새 저장소 경로>`를 실행한다. 이미 있는 파일은 덮어쓰지 않고 이름을 알려준다. 그 파일은 직접 합친다. `PROJECT.md`를 채우고 첫 커밋을 만든다.
-2. **gstack.** `TOOLS.md`대로 설치하고 작은 문제 하나를 정한다. 작업 명세가 나오면 멈추고 검토한다.
-3. **pstack.** 설치한 뒤 사람이 지켜보는 상태에서 Slice 하나를 끝까지 만들고 수락한다.
-4. **안전 시험.** `TOOLS.md`의 Ralph 시험을 모두 통과시킨다.
-5. **Ralph.** 작은 작업 하나만 맡기고 처음에는 옆에서 지켜본다.
-6. **정리.** 아래를 적고, 도움이 되지 않은 절차는 버린다.
-   - 사람이 준비하고 검토한 시간
-   - 같은 내용을 다시 설명한 횟수
-   - AI가 질문하거나 승인을 요청한 횟수, 내가 뒤집은 AI의 결정
-   - 빠진 검사와 나중에 발견한 문제
-   - 대화 기록 없이 새 세션이 이어서 작업했는지
-
-## 첫 프롬프트
-
-skill은 Claude Code와 Codex가 함께 쓴다. 원본은 `.agents/skills/`에 있고 `.claude/skills/`는 그곳을 가리키는 링크다. Claude Code에서는 `/sw-storyline`, Codex에서는 `$sw-storyline`로 부른다. 아래는 Claude Code 기준이다.
-
-2단계에서 새 챗을 열고 `/sw-storyline`과 만들고 싶은 것 한두 문장을 입력한다. 이후에는 그 챗에서 묻는 것에만 답하면 된다. 단계는 AI가 이어 간다.
-
-skill을 쓸 수 없는 도구에서는 아래를 붙여넣는다.
+프로젝트 폴더에서 새 챗을 열고 붙여넣는다.
 
 ```text
-AGENTS.md, WORKFLOW.md, PROJECT.md와 sw-plan-decisions skill을 읽어라. gstack을 쓰기 전에 TOOLS.md도 읽어라.
-
-만들고 싶은 것: <누가 언제 불편한지 한두 문장>
-
-지금은 요구 정리만 한다. plan-decisions에 따라 결정을 나누고,
-내가 먼저 정할 질문(A)만 권장안과 함께 한 번에 물어라. 내 답을 모아 templates/task.md 양식으로 plans/<작업>/01-<slice>.md를 작성하라.
-코드 수정, 커밋, push, 도구 설치는 하지 마라.
-PROJECT.md에 빈칸이 있으면 먼저 알려라.
+AGENTS.md, WORKFLOW.md, PROJECT.md와 sw-storyline, sw-plan-decisions skill을 읽어라.
+저장소를 조사해 PROJECT.md에서 확인할 수 있는 칸을 채우고, 모르는 것만 한 번에 물어라.
+그다음 이 워크플로우를 네 말로 열 줄 안에 설명하라: 단계, 내가 답할 때, 네가 정할 것, 금지된 것.
+PROJECT.md 말고는 고치지 마라. 티켓 생성, 커밋, push도 하지 마라.
 ```
+
+설명에 아래가 모두 있으면 다음으로 간다. 빠졌으면 해당 파일을 다시 읽게 한다.
+
+- 되돌리기 어려운 결정은 먼저 묻고, 쉽게 고칠 수 있는 것은 AI가 정해 끝에 보여준다.
+- 사용자는 시작할 때 결정과 승인을, 끝에 수락과 병합 승인을 한다.
+- 승인 없이 구현, push, 병합을 하지 않는다.
+
+`PROJECT.md`에서 보호 영역과 권한은 직접 읽고 확인한다. 맞으면 설치한 파일을 커밋한다.
+
+## 3. 작은 Story 하나로 시험한다
+
+새 챗에서 부른다. Codex에서는 `/` 대신 `$`를 붙인다.
+
+```text
+/sw-storyline start <티켓>
+```
+
+티켓이 없으면 만들고 싶은 것을 한두 문장으로 적는다.
+
+```text
+/sw-storyline <누가 언제 불편한지, 무엇을 원하는지>
+```
+
+그다음에는 그 챗에서 묻는 것에만 답한다. 끝나면 `plans/<작업>/00-story.md`의 "관찰"과 "배운 점"을 보고 `PROJECT.md`를 고친다.
+
+## 자주 쓰는 명령
+
+| 명령 | 하는 일 |
+|---|---|
+| `/sw-storyline` | 멈춘 곳부터 잇거나 다음 Story를 추천한다 |
+| `/sw-storyline status` | 지금 상황만 보여준다 |
+| `/sw-storyline clean` | 남은 작업 폴더와 브랜치를 정리한다. 지우기 전에 묻는다 |
+
+- Story 하나에 챗 하나를 쓴다. 챗이 끊기면 새 챗에서 `/sw-storyline`을 다시 부른다.
+- 지금 상황은 `plans/status.md`, 다음 할 일은 `plans/next.md`에서 본다.
+
+## 아직 없는 것
+
+요구사항 문서를 여러 Story로 나누고 티켓을 만드는 단계는 없다. 먼저 티켓을 만들어 두거나 만들 것을 한 가지씩 시작한다.
+
+## 외부 도구
+
+gstack, pstack, Ralph는 **없어도 된다.** 위의 시험이 끝난 뒤 필요할 때만 `TOOLS.md`를 읽고 하나씩 설치한다. 세 도구를 함께 실행해 본 적은 없다.
