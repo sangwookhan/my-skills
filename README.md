@@ -10,6 +10,7 @@
 | `skills/sw-doc-review` | 문서와 문구안을 사람에게 보이기 전에 두 번 읽고 검토한다 |
 | `skills/sw-doc-writing` | 보고서와 기획서 등에서 AI의 두서없는 이야기를 자르고 결론부터 쓴다 |
 | `starter/` | 새 프로젝트에 복사할 문서와 양식. `starter/START.md`부터 읽는다 |
+| `hooks/model-guard.py` | 개발 skill을 최상위 모델로 시작하면 멈추고 알린다. 설정 방법은 파일 맨 위에 있다 |
 | `install.sh` | 위의 것을 프로젝트에 복사한다. 있는 파일은 덮어쓰지 않는다 |
 
 **처음이면 [시작하기](starter/START.md)를 읽는다.** 설치, AI가 이해했는지 확인하는 프롬프트, 첫 Story까지 순서대로 적혀 있다.
