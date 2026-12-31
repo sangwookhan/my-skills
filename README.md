@@ -6,6 +6,7 @@
 |---|---|
 | `skills/sw-storyline` | backlog에서 다음 Story를 추천하고 병합까지 한 챗에서 이어 간다 |
 | `skills/sw-plan-decisions` | 먼저 물을 결정과 나중에 보여줄 결정을 나눈다 |
+| `skills/sw-release` | 출시 노트, 스크린샷, 빌드, 시험 배포, App Store와 Google Play 제출까지 이어 간다 |
 | `skills/sw-doc-review` | 문서와 문구안을 사람에게 보이기 전에 두 번 읽고 검토한다 |
 | `skills/sw-doc-writing` | 보고서와 기획서 등에서 AI의 두서없는 이야기를 자르고 결론부터 쓴다 |
 | `starter/` | 새 프로젝트에 복사할 문서와 양식. `starter/START.md`부터 읽는다 |

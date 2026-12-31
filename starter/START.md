@@ -154,6 +154,7 @@ AGENTS.md, WORKFLOW.md, PROJECT.md와 sw-plan-decisions skill을 읽어라.
 | `/sw-storyline status` | 지금 상황만 보여준다 |
 | `/sw-storyline clean` | 남은 작업 폴더와 브랜치를 정리한다. 지우기 전에 묻는다 |
 
+- 모바일 앱을 스토어에 올릴 때는 새 챗에서 `/sw-release`를 부른다. 처음에는 `/sw-release setup`으로 스토어를 연결한다.
 - Story 하나에 챗 하나를 쓴다. 챗이 끊기면 새 챗에서 `/sw-storyline`을 다시 부른다.
 - 지금 상황은 `plans/status.md`, 다음 할 일은 `plans/next.md`에서 본다.
 

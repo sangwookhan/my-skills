@@ -1,0 +1,77 @@
+# 스토어 연결과 업로드
+
+두 스토어 모두 `fastlane`으로 올린다. 설치는 사용자가 승인한 뒤에 한다. 명령이 다르면 설치한 버전의 `fastlane action <이름>`을 따른다.
+
+## 비밀 값
+
+- 키와 비밀번호를 채팅에 적게 하거나 화면에 출력하지 않는다. 사용자가 파일로 저장하고 AI는 경로만 받는다. 있는지와 권한(본인만 읽기, `600`)만 확인한다.
+- 키 파일은 저장소 밖에 둔다. `.env`는 Git에서 제외한다. 커밋하기 전에 키가 섞이지 않았는지 확인한다.
+- 스토어 비밀번호와 2단계 인증 번호는 받지 않는다.
+
+## setup
+
+1. 출시 폴더에 `templates/Fastfile`, `templates/env.example`(→ `.env`), `templates/ExportOptions.plist`를 복사하고 아는 값을 채운다.
+2. 사용자에게 아래 두 연결을 부탁한다. 화면은 바뀔 수 있으므로 공식 문서를 확인하고 한 단계씩 안내한다.
+3. 두 `status` lane을 실행한다. 둘 다 읽기만 한다.
+4. 지금 스토어의 문구와 이미지를 내려받아 문구 폴더의 시작점으로 삼는다. 이미 있는 파일은 덮어쓰지 않는다. **내려받기 전의 빈 폴더로 올리지 않는다.**
+5. `PROJECT.md`에 "출시"를 적는다: 앱 ID, 빌드 명령, 버전 규칙, 등록 언어, 장면 목록과 기기, 문구와 스크린샷 폴더, 출시 폴더, 공개 출시 노트의 위치, 공개 방식.
+
+**App Store (키 하나)**
+1. App Store Connect → 사용자 및 액세스 → 통합 → App Store Connect API → 팀 키
+2. 역할은 **앱 관리(App Manager)**. 더 큰 권한은 필요할 때만 쓴다.
+3. `.p8` 파일을 받는다. **한 번만 받을 수 있다.** 키 ID와 Issuer ID를 `.env`에 적는다.
+4. **App Store용 서명:** 이 컴퓨터의 Xcode → Settings → Accounts에 사용자가 직접 로그인한다. 로그인이 없으면 archive는 되지만 export가 `No Accounts`로 실패한다. API 키로 대신하려면 더 큰 권한의 키가 필요하므로 권하지 않는다. `setup`에서 업로드 없이 export까지 해 보고 확인한다.
+5. TestFlight에 내부 테스터 그룹이 있고 자동 배포가 켜져 있는지 본다.
+
+**Google Play (서비스 계정)**
+1. Google Cloud에서 프로젝트를 고르고 Google Play Android Developer API를 켠다.
+2. 서비스 계정을 만들고 JSON 키를 받는다. Cloud 역할은 주지 않는다.
+3. Play Console → 사용자 및 권한에서 그 이메일을 초대하고 **이 앱에만** 권한을 준다: 앱 정보 보기, 테스트 트랙 출시, 프로덕션 출시, 스토어 등록정보 관리.
+4. 권한이 적용되는 데 시간이 걸릴 수 있다. 바로 실패하면 나중에 다시 해 본다.
+5. 내부 테스트 트랙에 테스터 목록이 있는지 본다.
+
+조직 정책 때문에 키를 만들 수 없으면 우회하지 않는다. 그 플랫폼은 빌드와 문구까지 준비하고, 사용자가 웹에서 올리게 한다.
+
+## 폴더
+
+| 내용 | App Store | Google Play |
+|---|---|---|
+| 출시 노트 | `<문구>/<언어>/release_notes.txt` | `<문구>/<언어>/changelogs/<versionCode>.txt` |
+| 설명 | `<문구>/<언어>/description.txt` 등 | `<문구>/<언어>/full_description.txt` 등 |
+| 스크린샷 | `<스크린샷>/<언어>/*.png`. 크기로 기기를 알아본다 | `<문구>/<언어>/images/phoneScreenshots/*.png` |
+
+스크린샷은 이름 순서로 올라간다. 언어 코드는 스토어에 등록된 것을 쓴다. 예: 한국어는 App Store가 `ko`, Google Play가 `ko-KR`.
+
+## iPhone 빌드
+
+`status`로 이 버전의 TestFlight 최대 빌드 번호를 보고 1을 더한다. 프로젝트 파일은 바꾸지 않고 명령에서 넘긴다.
+
+```sh
+xcodebuild archive -project <프로젝트> -scheme <스킴> -destination 'generic/platform=iOS' \
+  -archivePath <결과>/App.xcarchive -allowProvisioningUpdates CURRENT_PROJECT_VERSION=<빌드 번호>
+xcodebuild -exportArchive -archivePath <결과>/App.xcarchive -exportPath <결과>/ipa \
+  -exportOptionsPlist ExportOptions.plist -allowProvisioningUpdates
+```
+
+ipa를 풀어 앱과 확장의 ID, 버전, 빌드 번호가 맞는지, 배포용으로 서명됐는지 본다.
+
+## Android 빌드
+
+서명 값은 같은 셸에서만 불러오고 출력하지 않는다. 만든 `.aab`를 `jarsigner -verify`로 확인하고, 서명 인증서가 업로드 키의 것인지 본다. `versionCode`와 `versionName`은 빌드 결과에서 다시 읽는다.
+
+## 올리기
+
+출시 폴더에서 실행한다.
+
+| 단계 | 명령 | 바뀌는 것 |
+|---|---|---|
+| prepare | `fastlane ios status` / `fastlane android status` | 없음 |
+| beta | `fastlane ios beta ipa:<경로> notes:<파일>` | TestFlight 내부 테스터에게 배포 |
+| beta | `fastlane android beta aab:<경로>` | 내부 테스트 트랙에 출시 |
+| submit | `fastlane ios submit version:<버전> build:<번호> approved:<버전>` | 심사 제출. 통과해도 사용자가 공개한다 |
+| submit | `fastlane android submit version:<버전> code:<번호> rollout:0.2 approved:<버전>` | 심사 제출. **통과하면 자동으로 공개될 수 있다.** 기본값은 20% |
+
+- 스크린샷을 바꿀 때만 iPhone은 `screenshots:true`, Android는 `listing:true`를 붙인다. iPhone은 지금 스토어의 스크린샷을 **모두 지우고** 다시 올리므로 전체 묶음이 폴더에 있는지 먼저 확인한다.
+- Android의 `listing:true`는 설명까지 올린다. 내려받은 것과 비교해 의도한 것만 바뀌었는지 본다.
+- Android 공개 비율을 늘리거나 멈추는 것도 승인받고 한다.
+- 상태를 모를 때는 다시 올리지 말고 `status`부터 본다. 업로드가 끊겼어도 올라가 있을 수 있다.
