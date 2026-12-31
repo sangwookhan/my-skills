@@ -24,11 +24,16 @@ platform :ios do
     )
   end
 
-  desc "읽기만: 공개된 버전과 TestFlight의 가장 큰 빌드 번호. version: 을 붙이면 그 버전의 빌드만 본다"
+  desc "읽기만: 공개된 버전과 TestFlight에 가장 최근에 올린 빌드 번호. version: 을 붙이면 그 버전의 빌드만 본다"
   lane :status do |options|
     api_key = key
-    live = app_store_build_number(api_key: api_key, app_identifier: ENV.fetch("IOS_APP_ID"), live: true, initial_build_number: 0)
-    UI.success("공개: #{lane_context[SharedValues::LATEST_VERSION]} (#{live})")
+    begin
+      live = app_store_build_number(api_key: api_key, app_identifier: ENV.fetch("IOS_APP_ID"), live: true, initial_build_number: 0)
+      UI.success("공개: #{lane_context[SharedValues::LATEST_VERSION]} (#{live})")
+    rescue FastlaneCore::Interface::FastlaneError => e
+      raise unless e.message.include?("Could not find a live-version")
+      UI.important("공개: 없음 (첫 출시)")
+    end
     build = latest_testflight_build_number(api_key: api_key, app_identifier: ENV.fetch("IOS_APP_ID"), version: options[:version], initial_build_number: 0)
     UI.success("TestFlight: #{options[:version] || lane_context[SharedValues::LATEST_TESTFLIGHT_VERSION]} (#{build})")
   end
@@ -99,12 +104,16 @@ platform :android do
     play(aab: File.expand_path(need(options, :aab)), track: "internal", release_status: "completed")
   end
 
-  desc "내부 테스트의 같은 빌드를 프로덕션에 제출한다. version: code: approved:<version> rollout:0.2 listing:true(설명과 이미지도 바꿀 때만)"
+  desc "내부 테스트의 같은 빌드를 프로덕션에 제출한다. version: code: approved:<version> rollout:0.2(0과 1 사이. 전체 공개는 rollout:full) listing:true(설명과 이미지도 바꿀 때만)"
   lane :submit do |options|
     confirm!(options)
     code = need(options, :code).to_i
     listing = options[:listing] ? true : false
+    # fastlane은 0과 1 사이가 아닌 값(20, 20%)을 받으면 전체 공개로 처리한다. 그래서 여기서 막는다.
     rollout = need(options, :rollout).to_s
+    unless rollout == "full" || (rollout.match?(/\A0?\.\d{1,4}\z/) && rollout.to_f > 0)
+      UI.user_error!("rollout은 0.2처럼 0과 1 사이로 적는다. 전체 공개를 승인받았을 때만 rollout:full")
+    end
     args = {
       track: "internal",
       track_promote_to: "production",
@@ -115,7 +124,7 @@ platform :android do
       skip_upload_screenshots: !listing,
       sync_image_upload: true
     }
-    args[:rollout] = rollout if rollout.to_f < 1
+    args[:rollout] = rollout unless rollout == "full"
     play(args)
   end
 end

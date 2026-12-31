@@ -45,6 +45,13 @@ bin/gstack-config set disabled_skills autoplan,review,ship,captain,freeze,unfree
 
 `--yes`는 Bun이 없으면 `~/.local`에 함께 설치한다. Codex 설치는 `~/.codex/hooks.json`에 `codex-freeze-hook`을 넣는다. `freeze`를 쓰지 않으면 그 항목만 지운다. Codex에서는 `$office-hours`처럼 부른다.
 
+Codex에서 v1.116.2.0을 쓸 때 알아둘 것(2027-01-01 확인):
+
+- `$spec`과 `$plan-design-review`는 끝에서 Codex용에 없는 파일(`sections/gate-and-file.md`, `sections/review-sections.md`)을 읽으라고 한다. 같은 절차가 본문에 있으니 파일을 찾느라 멈추지 말고 본문을 따르게 한다.
+- `$plan-design-review`는 유료 이미지를 만들 수 있다. 원하지 않으면 `text only`를 붙인다.
+- `$careful`은 말로 확인할 뿐이다. 위 설정에서는 hook이 꺼져 있어 위험한 명령을 자동으로 막지 않는다.
+- 통계를 꺼도 `~/.gstack/`에 세션 기록과 캐시를 쓴다. 쓰기가 막힌 환경에서는 경고가 나온다.
+
 제거: `~/.claude/skills/gstack/bin/gstack-uninstall`. 지울 목록을 먼저 보여준다.
 
 | 사용 | 스킬 | 언제 |

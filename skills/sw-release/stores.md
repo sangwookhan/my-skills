@@ -78,7 +78,7 @@ Organizer의 버튼은 사용자가 누른다. AI는 화면을 조작하지 않�
 
 ## iPhone 빌드
 
-직접 올리기에서는 빌드 번호를 Xcode가 올릴 때 정하므로 아래 명령에서 `CURRENT_PROJECT_VERSION`을 뺀다. 자동 올리기에서는 이 버전의 TestFlight 최대값에 1을 더해 넘긴다. 어느 쪽이든 프로젝트 파일은 바꾸지 않는다.
+직접 올리기에서는 빌드 번호를 Xcode가 올릴 때 정하므로 아래 명령에서 `CURRENT_PROJECT_VERSION`을 뺀다. 자동 올리기에서는 이 버전의 TestFlight 최대값에 1을 더해 넘긴다. `status`는 가장 최근에 올린 하나만 보여주므로, 번호를 순서대로 올리지 않았으면 TestFlight 목록에서 최대값을 확인한다. 어느 쪽이든 프로젝트 파일은 바꾸지 않는다.
 
 ```sh
 xcodebuild archive -project <프로젝트> -scheme <스킴> -destination 'generic/platform=iOS' \
@@ -103,7 +103,7 @@ ipa를 풀어 앱과 확장의 ID, 버전, 빌드 번호가 맞는지, 배포용
 | beta | `fastlane ios beta ipa:<경로> notes:<파일>` | TestFlight 내부 테스터에게 배포 |
 | beta | `fastlane android beta aab:<경로>` | 내부 테스트 트랙에 출시 |
 | submit | `fastlane ios submit version:<버전> build:<번호> approved:<버전>` | 심사 제출. 통과해도 사용자가 공개한다 |
-| submit | `fastlane android submit version:<버전> code:<번호> rollout:0.2 approved:<버전>` | 심사 제출. **통과하면 자동으로 공개될 수 있다.** 기본값은 20% |
+| submit | `fastlane android submit version:<버전> code:<번호> rollout:0.2 approved:<버전>` | 심사 제출. **통과하면 자동으로 공개될 수 있다.** 비율은 `0.2`(20%)처럼 적는다. 전체 공개는 따로 승인받고 `rollout:full` |
 
 - 스크린샷을 바꿀 때만 iPhone은 `screenshots:true`, Android는 `listing:true`를 붙인다. iPhone은 지금 스토어의 스크린샷을 **모두 지우고** 다시 올리므로 전체 묶음이 폴더에 있는지 먼저 확인한다.
 - Android의 `listing:true`는 설명까지 올린다. 내려받은 것과 비교해 의도한 것만 바뀌었는지 본다.
