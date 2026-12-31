@@ -27,19 +27,23 @@
 
 **주의: 이 컴퓨터의 모든 Claude Code 프로젝트에 적용된다.** `~/.claude/skills/`에 스킬을, `~/.claude/settings.json`에 hook을 추가한다. 설치 전에 `settings.json`을 복사해 둔다. Git과 Bun이 필요하다.
 
+v1.116.2.0(`0cd790c`)으로 두 도구에 설치해 확인한 순서다. 사용 통계는 기본으로 켜지므로 **설치하기 전에 끈다.** 우리 절차와 겹치는 스킬과 hook도 뺀다.
+
 ```sh
-git clone https://github.com/garrytan/gstack.git ~/.claude/skills/gstack
+export DO_NOT_TRACK=1; touch ~/.gstack-telemetry-off
+git clone --branch stable --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/.claude/skills/gstack
 cd ~/.claude/skills/gstack
-git checkout 814dd5a49c6e515d22c3c9a48a0acb37d05a4ad0
-./setup --no-plan-tune-hooks --add-include plan-design-review,spec
+OFF="--no-browser --no-harness-auto --no-plan-tune-hooks --no-timeline-stop-hook --no-destructive-guard"
+./setup --host claude --yes --no-prefix $(echo $OFF) --add-include plan-design-review,spec
+bin/gstack-config set telemetry off
+bin/gstack-config set update_check false
+bin/gstack-config set codex_reviews disabled
+bin/gstack-config set disabled_skills autoplan,review,ship,captain,freeze,unfreeze
+# Codex에서도 쓸 때
+./setup --host codex --yes $(echo $OFF)
 ```
 
-기본 설정에서는 업데이트를 확인하고, 다른 AI에 코드를 보내 검토받을 수 있다. 실험 중에는 끈다.
-
-```sh
-~/.claude/skills/gstack/bin/gstack-config set update_check false
-~/.claude/skills/gstack/bin/gstack-config set codex_reviews disabled
-```
+`--yes`는 Bun이 없으면 `~/.local`에 함께 설치한다. Codex 설치는 `~/.codex/hooks.json`에 `codex-freeze-hook`을 넣는다. `freeze`를 쓰지 않으면 그 항목만 지운다. Codex에서는 `$office-hours`처럼 부른다.
 
 제거: `~/.claude/skills/gstack/bin/gstack-uninstall`. 지울 목록을 먼저 보여준다.
 
@@ -60,6 +64,8 @@ Cursor용으로 만들어졌고 Claude Code용 변환본을 함께 제공한다.
 /plugin marketplace add cursor/plugins
 /plugin install pstack@cursor-plugins
 ```
+
+Codex용 설치 방법은 제공하지 않는다.
 
 위 명령은 고정한 커밋이 아니라 설치 시점의 버전을 받는다. 설치한 버전을 위 표에 적고, 실험 중에는 자동 업데이트를 켜지 않는다. 제거는 `/plugin`에서 한다.
 
