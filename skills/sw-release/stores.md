@@ -25,10 +25,17 @@
 ## 직접 올리기
 
 **iPhone**
-1. 아래 "iPhone 빌드"로 archive를 만들고 `open <결과>/App.xcarchive`로 Organizer에 연다. 빌드 번호는 Xcode가 올릴 때 정하게 두어도 된다.
-2. 사용자: Validate App → Distribute App → App Store Connect → Upload.
-3. 사용자: App Store Connect의 TestFlight에서 처리가 끝난 빌드를 확인하고 내부 테스터로 설치한다.
-4. 제출 승인 뒤 사용자: 버전에 시험한 빌드를 연결하고, 노트를 붙여 넣고, 공개 방식을 고르고 심사에 제출한다.
+
+Organizer의 버튼은 사용자가 누른다. AI는 화면을 조작하지 않고, 그러기 위한 권한도 요구하지 않는다.
+
+1. AI: 아래 "iPhone 빌드"로 archive를 만들고 버전, 앱 ID, 기준 커밋을 확인한다. 이름에 버전을 넣는다. 예: `<앱> <버전>.xcarchive`
+2. AI: 첫 승인을 받은 뒤 `open <archive 경로>`로 Organizer를 열고, **고를 archive의 이름**을 알려준다. 비슷한 이름의 옛 버전이 있으면 고르지 말라고 함께 알린다.
+3. 사용자: **Validate App** → 통과하면 **Distribute App → App Store Connect → Upload**.
+   - "TestFlight Internal Only"는 고르지 않는다. 그 빌드는 정식 출시에 쓸 수 없다.
+   - "Manage Version and Build Number"가 나오면 켜 둔다. archive의 빌드 번호와 올라간 번호가 달라도 정상이다.
+   - 오류가 나오면 문구를 그대로 챗에 붙여 넣는다.
+4. 사용자: 업로드가 끝났다고 알린다. AI는 App Store Connect의 TestFlight에서 볼 것과 테스트할 내용의 글을 준다. 사용자가 알려준 빌드 번호를 기록한다.
+5. 제출 승인 뒤 사용자: 버전에 시험한 빌드를 연결하고, 노트를 붙여 넣고, 공개 방식을 고르고 심사에 제출한다.
 
 **Android**
 1. `.aab`를 만들고 파일이 있는 폴더를 알려준다.
@@ -71,7 +78,7 @@
 
 ## iPhone 빌드
 
-빌드 번호는 이 버전의 TestFlight 최대값에 1을 더해 명령에서 넘긴다. 프로젝트 파일은 바꾸지 않는다. 직접 올리기에서 Xcode가 번호를 정하게 하면 `CURRENT_PROJECT_VERSION`을 뺀다.
+직접 올리기에서는 빌드 번호를 Xcode가 올릴 때 정하므로 아래 명령에서 `CURRENT_PROJECT_VERSION`을 뺀다. 자동 올리기에서는 이 버전의 TestFlight 최대값에 1을 더해 넘긴다. 어느 쪽이든 프로젝트 파일은 바꾸지 않는다.
 
 ```sh
 xcodebuild archive -project <프로젝트> -scheme <스킴> -destination 'generic/platform=iOS' \
