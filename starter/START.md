@@ -154,6 +154,7 @@ AGENTS.md, WORKFLOW.md, PROJECT.md와 sw-plan-decisions skill을 읽어라.
 | `/sw-storyline <티켓>` | 그 Story를 시작하거나, 멈춘 챗의 Story를 이어받는다 |
 | `/sw-storyline status` | 지금 상황만 보여준다 |
 | `/sw-storyline clean` | 남은 작업 폴더와 브랜치를 정리한다. 지우기 전에 묻는다 |
+| `/sw-storyline triage` | 접수된 문제를 모아 등록할지 정한다. 새 챗에서 부른다 |
 
 - 모바일 앱을 스토어에 올릴 때는 새 챗에서 `/sw-release`를 부른다. 처음에는 `/sw-release setup`으로 스토어를 연결한다.
 - Story 하나에 챗 하나를 쓴다. 챗이 끊기면 새 챗에서 `/sw-storyline <티켓>`을 부른다.
